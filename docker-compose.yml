@@ -1,0 +1,59 @@
+version: "3"
+
+services:
+    HostA:
+        image: cojune/secai_hands_on:latest
+        container_name: A-10.9.0.5
+        tty: true
+        mac_address: 02:42:0a:09:00:05
+        cap_add:
+                - ALL
+        hostname: A-10.9.0.5 
+#        user: user
+        networks:
+            net-10.9.0.0:
+                ipv4_address: 10.9.0.5
+        command: bash -c "
+                      /etc/init.d/openbsd-inetd start &&
+                      tail -f /dev/null
+                 "
+                  
+    HostB:
+        image: cojune/secai_hands_on:latest
+        container_name: B-10.9.0.6
+        tty: true
+        mac_address: 02:42:0a:09:00:06
+        cap_add:
+                - ALL
+        hostname: B-10.9.0.6 
+        networks:
+            net-10.9.0.0:
+                ipv4_address: 10.9.0.6
+
+        command: bash -c "
+                      /etc/init.d/openbsd-inetd start &&
+                      tail -f /dev/null
+                 "
+
+    HostM:
+        image: cojune/secai_hands_on:latest
+        container_name: M-10.9.0.105
+        tty: true
+        mac_address: 02:42:0a:09:00:69
+        cap_add:
+                - ALL
+        privileged: true
+        hostname: M-10.9.0.105
+        volumes:
+                - ./volumes:/volumes
+        networks:
+            net-10.9.0.0:
+                ipv4_address: 10.9.0.105
+
+networks:
+    net-10.9.0.0:
+        name: net-10.9.0.0
+        ipam:
+            config:
+                - subnet: 10.9.0.0/24
+
